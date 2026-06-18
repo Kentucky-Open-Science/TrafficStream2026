@@ -73,6 +73,22 @@ like:
 Traffic Density @ Main St & Broadway: 7 vehicle(s) [5 car, 1 bus, 1 bicycle]
 ```
 
+### Batch: classify saved images with the largest model
+
+Run the heaviest, most accurate model (`yolo26x.pt`) over everything already in
+`images/` and get a per-image report plus a grand total. Annotated copies are saved
+to `runs/detect/` (gitignored).
+
+```powershell
+python classify_images.py                 # largest model, vehicles only
+python classify_images.py --all-classes   # detect every COCO class
+python classify_images.py --imgsz 1280    # better on small/distant vehicles
+python classify_images.py --no-save       # skip writing annotated images
+```
+
+(The large model is fine here because it's a one-shot batch, not a live loop — it
+still reserves a CPU core for the OS/UI while it runs.)
+
 ## Vehicle classes
 
 Detection is restricted to four COCO classes:
@@ -89,6 +105,7 @@ Detection is restricted to four COCO classes:
 ```
 stream_camera.py     Live single-camera detection
 download_cams.py     Batch snapshot + density report
+classify_images.py   Batch-classify images/ with the largest model
 check_cam_online.py  Fetches and caches the camera map (CheckCamOnline)
 threaded_camera.py   Latest-frame threaded capture helper
 requirements.txt     Python dependencies
