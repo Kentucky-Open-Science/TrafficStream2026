@@ -1,0 +1,6 @@
+# TrafficStream dependencies
+ultralytics>=8.3.0    # Latest YOLO (YOLO26/YOLO11) — pulls in torch, numpy, etc.
+opencv-python>=4.8.0  # Video capture and frame I/O
+requests>=2.31.0      # Fetch the Lexington traffic camera map
+torch 
+torchvision

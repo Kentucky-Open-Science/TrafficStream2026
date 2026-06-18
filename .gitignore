@@ -1,0 +1,40 @@
+# ── Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ── Virtual environments ───────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── YOLO / Ultralytics model weights (auto-download on first run) ──
+*.pt
+*.onnx
+*.engine
+*.torchscript
+
+# ── Ultralytics run outputs ────────────────────────────
+runs/
+
+# ── Generated at runtime ───────────────────────────────
+# data/   = cam_data.json fetched from the traffic site
+# images/ = camera frame snapshots written by download_cams.py
+data/
+images/
+
+# ── Vendored YOLOv5 clone (unused; has its own .git) ───
+yolov5/
+
+# ── OS / editor cruft ──────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+
+yolo26*.pt
